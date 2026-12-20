@@ -1,6 +1,6 @@
 # k-rpc-circuit
 
-K0474 · 熔断恢复 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K0474 · 熔断恢复 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 三态熔断器（CLOSED/OPEN/HALF_OPEN）：连续失败触发熔断、冷却期满进入半开探测及探测成功恢复闭合。
 
@@ -11,7 +11,7 @@ K0474 · 熔断恢复 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import rpc_circuit;`：
 
 ```sh
-k add kense-labs/k-rpc-circuit --version "^0.1.0"
+k add kense-labs/k-rpc-circuit --version "^0.1.1"
 k lock
 k audit
 ```
