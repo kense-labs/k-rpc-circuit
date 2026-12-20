@@ -1,6 +1,6 @@
 package {
     name = "rpc_circuit"
-    version = "0.1.1"
+    version = "0.1.2"
     license = "MIT"
     edition = "2026"
     description = "K0474 K 熔断恢复 (网络服务 / 服务通信)"

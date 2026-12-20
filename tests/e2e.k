@@ -24,5 +24,19 @@ fn main() {
     rpc_circuit::record_outcome(cb, true, 620);
     let r2 = rpc_circuit::allow_call(cb, 625);
     assert(r2.ok && r2.state == 0 && !r2.probe);
+    // diagnostic coverage
+    assert(rpc_circuit::circuit_diagnostic(0) == "ok");
+    assert(rpc_circuit::circuit_diagnostic(1) == "invalid_timestamp");
+    assert(rpc_circuit::circuit_diagnostic(2) == "circuit_open_rejected");
+    assert(rpc_circuit::circuit_diagnostic(3) == "half_open_probe_limit_reached");
+    assert(rpc_circuit::circuit_diagnostic(99) == "unknown_circuit_error");
+    assert(rpc_circuit::circuit_diagnostic(-1) == "unknown_circuit_error");
+    // edge coverage
+    var cb2 = rpc_circuit::new_breaker(1, 100, 2);
+    rpc_circuit::record_outcome(cb2, false, 10);
+    let p_a = rpc_circuit::allow_call(cb2, 110);
+    assert(p_a.ok && p_a.state == 2 && p_a.probe);
+    let p_b = rpc_circuit::allow_call(cb2, 111);
+    assert(p_b.ok && p_b.state == 2 && p_b.probe && cb2.half_open_inflight == 2);
     print("E2E OK");
 }
