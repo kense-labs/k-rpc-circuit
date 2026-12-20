@@ -1,4 +1,4 @@
-namespace core;
+namespace rpc_circuit_core;
 import std;
 
 // State: 0=CLOSED, 1=OPEN, 2=HALF_OPEN

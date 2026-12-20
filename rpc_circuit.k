@@ -1,6 +1,6 @@
 namespace rpc_circuit;
 import std;
-import .internal.core;
+import .internal.rpc_circuit_core;
 
 struct CircuitBreaker {
     state:              i64 = 0, // 0=CLOSED, 1=OPEN, 2=HALF_OPEN
@@ -42,7 +42,7 @@ fn record_outcome(cb: CircuitBreaker&, success: bool, now_ms: i64) {
         return;
     }
     cb.failures += 1;
-    if cb.state == 2 || core::should_trip(cb.failures, cb.fail_threshold) {
+    if cb.state == 2 || rpc_circuit_core::should_trip(cb.failures, cb.fail_threshold) {
         cb.state = 1;
         cb.half_open_inflight = 0;
         cb.open_until_ms = now_ms + cb.cooldown_ms;
