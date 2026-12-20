@@ -1,0 +1,8 @@
+{
+  "scope": "三态熔断器（CLOSED/OPEN/HALF_OPEN）：连续失败触发熔断、冷却期满进入半开探测及探测成功恢复闭合。",
+  "domain": "闭合/熔断/半开三态、冷却时刻边界、半开并发探测上限与记录成功/失败迁移。",
+  "mutant": [
+    "now_ms >= cb.open_until_ms",
+    "now_ms > cb.open_until_ms"
+  ]
+}
