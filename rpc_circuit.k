@@ -19,14 +19,14 @@ struct BreakerDecision {
     probe: bool = false,
 }
 
-fn new_breaker(fail_threshold: i64, cooldown_ms: i64, half_open_max: i64) -> CircuitBreaker {
+inline fn new_breaker(fail_threshold: i64, cooldown_ms: i64, half_open_max: i64) -> CircuitBreaker {
     var ft = if fail_threshold < 1 { 1 } else { fail_threshold };
     var cd = if cooldown_ms < 1 { 1 } else { cooldown_ms };
     var hm = if half_open_max < 1 { 1 } else { half_open_max };
     return CircuitBreaker { fail_threshold: ft, cooldown_ms: cd, half_open_max: hm, .. };
 }
 
-fn circuit_diagnostic(rc: i64) -> const u8[:] {
+inline fn circuit_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "invalid_timestamp"; }
     if rc == 2 { return "circuit_open_rejected"; }
@@ -34,7 +34,7 @@ fn circuit_diagnostic(rc: i64) -> const u8[:] {
     return "unknown_circuit_error";
 }
 
-fn record_outcome(cb: CircuitBreaker&, success: bool, now_ms: i64) {
+inline fn record_outcome(cb: CircuitBreaker&, success: bool, now_ms: i64) {
     if success {
         cb.failures = 0;
         cb.half_open_inflight = 0;
@@ -49,7 +49,7 @@ fn record_outcome(cb: CircuitBreaker&, success: bool, now_ms: i64) {
     }
 }
 
-fn allow_call(cb: CircuitBreaker&, now_ms: i64) -> BreakerDecision {
+inline fn allow_call(cb: CircuitBreaker&, now_ms: i64) -> BreakerDecision {
     if now_ms < 0 {
         return BreakerDecision { ok: false, rc: 1, state: cb.state, probe: false };
     }
